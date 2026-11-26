@@ -2,21 +2,21 @@ let foxcat, grass, rock, sand, water;
 let sprites = [];
 let scene;
 
-function preload() {
-    foxcat = loadImage("assets/foxcat.png");
-    grass = loadImage("assets/grass.png");
-    rock = loadImage("assets/rock.png");
-    sand = loadImage("assets/sand.png");
-    water = loadImage("assets/water.png");
-    scene = loadStrings("assets/scene1.txt");
-}
+async function setup() {
+    foxcat = await loadImage("assets/foxcat.png");
+    grass = await loadImage("assets/grass.png");
+    rock = await loadImage("assets/rock.png");
+    sand = await loadImage("assets/sand.png");
+    water = await loadImage("assets/water.png");
+    scene = await loadStrings("assets/scene1.txt");
 
-function setup() {
     createCanvas(300, 300);
     createSprites(scene);
 }
 
 function draw() {
+    background(255);
+
     for (let sprite of sprites) {
         sprite.draw();
     }
@@ -29,9 +29,36 @@ function draw() {
  * that make up the scene. Each string in the array should have the format:
  * spriteName,xCoordinate,yCoordinate
  */
+
 function createSprites(tiles) {
-    
+    for (let tile of tiles) {
+        let parts = tile.split(",");
+
+        let name = parts[0];
+        let x = parseInt(parts[1]);
+        let y = parseInt(parts[2]);
+
+        let img;
+
+        if (name === "grass") {
+            img = grass;
+        } else if (name === "rock") {
+            img = rock;
+        } else if (name === "sand") {
+            img = sand;
+        } else if (name === "water") {
+            img = water;
+        } else if (name === "foxcat") {
+            img = foxcat;
+        }
+
+        let sprite = new Sprite(img, x, y);
+        sprites.push(sprite);
+    }
+
+    draw();
 }
+
 
 /**
  * A class representing a Sprite (or tile)
